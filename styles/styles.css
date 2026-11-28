@@ -1,85 +1,127 @@
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #243443;
+}
+
+header,
+.grid,
+footer {
+    max-width: 840px;
+    margin: 0 auto;
+}
+
 nav {
-    background-color: steelblue;
-    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    background-color: #183b56;
 }
 
 nav a {
     display: block;
-    padding: 10px;
+    padding: 0.75rem 1rem;
     color: white;
+    text-decoration: none;
 }
 
-h1 {
-    color: steelblue;
+nav a:hover,
+nav a:focus-visible {
+    background-color: #305974;
+    text-decoration: underline;
+}
+
+.grid {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.5rem 1rem;
 }
 
 main {
-    max-width: 840px;
-}
-
-main img {
-    display: block;
-    width: 150px;
-    max-width: 100%;
-    height: auto;
-    margin: 0.75rem 0 1rem;
-    border: 1px solid black;
-    padding: 2px;
-    box-shadow: 0 0 30px gray;
-}
-
-main h2 {
-    padding-top: 1rem;
-}
-
-main li {
-    margin-left: 1.25rem;
-}
-
-main li + li {
-    margin-top: 0.5rem;
+    grid-column: 2;
+    min-width: 0;
 }
 
 aside {
-    width: 20rem;
-    max-width: calc(100% - 2rem);
-    text-align: center;
+    grid-column: 1;
+    grid-row: 1;
+    width: 15rem;
+}
+
+h1,
+h2 {
+    margin: 0 0 0.75rem;
+    color: #183b56;
+}
+
+h1 {
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid #7891a2;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.profile-photo {
+    margin: 0.75rem 0 1rem;
+}
+
+.box {
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid #c4d1d9;
+    background-color: #f2f6f8;
+}
+
+ul.box {
+    padding-left: 2.25rem;
+}
+
+main a {
+    color: #174f75;
 }
 
 aside h2 {
-    margin-bottom: 0.5rem;
+    text-align: center;
 }
 
 aside img {
-    display: block;
-    width: 240px;
-    max-width: 100%;
-    height: auto;
     margin: 0 auto;
 }
 
 aside p {
-    margin-top: 0.75rem;
+    margin-bottom: 0;
 }
 
 footer {
-    margin-top: 15px;
-    border-top: 1px solid black;
+    padding: 1rem;
+    border-top: 1px solid #7891a2;
     text-align: center;
 }
 
-/* Class Selectors */
+footer p {
+    margin: 0;
+}
 
-.box {
-    margin: 1rem;
-    border: 1px solid rgb(0 0 0 / 20%);
-    padding: 1rem;
-    background-color: #eee;
-    color: #333;
+@media (max-width: 600px) {
+
+    main,
+    aside {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    aside {
+        width: 100%;
+    }
 }
