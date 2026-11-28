@@ -1,183 +1,320 @@
 :root {
-    --primary-color: #104e50;
-    --secondary-color: #f4efe4;
-    --accent1-color: #213634;
-    --accent2-color: #f2c879;
-
-    --heading-font: Georgia, "Times New Roman", serif;
-    --body-font: Arial, Helvetica, sans-serif;
+    --river-dark: #123d46;
+    --river-green: #14665f;
+    --river-light: #e9f3f0;
+    --river-border: #c1d7d2;
+    --river-text: #203632;
+    --river-white: #fff;
 }
 
-* {
-    margin: 0;
-    padding: 0;
+.about-page,
+.about-page *,
+.site-header,
+.site-header *,
+.site-footer,
+.site-footer * {
     box-sizing: border-box;
 }
 
-body {
-    background-color: var(--secondary-color);
-    color: var(--accent1-color);
-    font-family: var(--body-font);
-    line-height: 1.5;
-}
-
-header,
-main,
-footer {
-    width: 840px;
-    max-width: 100%;
+.about-page {
+    width: min(100% - 2rem, 1100px);
     margin: 0 auto;
+    background-color: var(--river-white);
+    color: var(--river-text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
 }
 
-img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-
-h1,
-h2 {
-    color: var(--primary-color);
-    font-family: var(--heading-font);
-    line-height: 1.2;
-}
-
-/* Header and navigation */
-
-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    padding: 12px 20px;
-    background-color: white;
-    border-bottom: 1px solid #d4ded8;
-}
-
-header > img {
-    width: 90px;
-}
-
-header nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    list-style: none;
-}
-
-header nav a {
-    display: block;
-    padding: 8px 0;
-    color: var(--primary-color);
-    font-weight: bold;
-    text-decoration: none;
-}
-
-header nav a:hover,
-header nav a:focus-visible,
-header nav a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-}
-
-/* Title, full hero photo, and introduction */
-
-.hero {
+.about-page main {
     display: grid;
-    grid-template-areas:
-        "title"
-        "photo"
-        "intro";
-    background-color: white;
+    gap: 1rem;
+    margin: 1rem 0;
 }
 
-.hero h1 {
-    grid-area: title;
-    padding: 16px 20px;
-    background-color: var(--primary-color);
-    color: white;
-    font-size: clamp(1.5rem, 4vw, 2.25rem);
+.about-page h1,
+.about-page h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.2;
     text-align: center;
 }
 
-.hero > img {
-    grid-area: photo;
-    width: 100%;
+.about-page h2 {
+    margin-bottom: 1.25rem;
+    color: var(--river-dark);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.about-page p {
+    margin: 0;
+}
+
+/* Header: Grid places the logo and navigation side by side. */
+
+.site-header {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem 2rem;
+    background-color: var(--river-light);
+    border-bottom: 3px solid var(--river-green);
+}
+
+.site-logo {
+    justify-self: center;
+}
+
+.site-logo img {
+    display: block;
+    width: 90px;
+    max-width: 100%;
     height: auto;
 }
 
-.hero article {
-    grid-area: intro;
-    display: flow-root;
-    padding: 20px;
-    border-bottom: 3px solid var(--accent2-color);
+/* Navigation: Flexbox keeps the four links in one row. */
+
+.main-nav ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.hero article img {
+.main-nav li {
+    flex: 1;
+}
+
+.main-nav a {
+    display: block;
+    padding: 0.7rem 0.4rem;
+    background-color: var(--river-white);
+    border: 1px solid var(--river-border);
+    color: var(--river-dark);
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+    background-color: var(--river-dark);
+    color: var(--river-white);
+}
+
+.site-header a:focus-visible,
+.site-footer a:focus-visible {
+    outline: 3px solid #be651d;
+    outline-offset: 3px;
+}
+
+/* Hero: The photo fills the area behind the heading and article. */
+
+.about-page .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: center;
+    gap: 1.5rem;
+    min-height: 320px;
+    padding: 2rem 0;
+    background-color: var(--river-dark);
+}
+
+.about-page .hero-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-page .hero h1 {
+    position: static;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: rgb(12 42 48 / 88%);
+    color: var(--river-white);
+    font-size: clamp(1.7rem, 4vw, 2.7rem);
+}
+
+.about-page .hero-intro {
+    position: static;
+    display: flow-root;
+    width: 90%;
+    margin: 0 auto;
+    padding: 1.25rem;
+    background-color: rgb(255 255 255 / 95%);
+    color: var(--river-text);
+}
+
+.about-page .hero-intro img {
     float: right;
     width: 125px;
     max-width: 35%;
-    margin: 0 0 8px 16px;
+    height: auto;
+    margin: 0 0 0.5rem 1rem;
 }
 
-/* History and adventure sections */
+/* History: Two paragraphs sit on either side of the photo. */
 
-main > section {
-    padding: 20px;
-    background-color: white;
+.about-page .history,
+.about-page .adventures {
+    padding: 1.5rem;
+    border: 1px solid var(--river-border);
 }
 
-main > section p {
-    margin-top: 8px;
+.about-page .history {
+    background-color: var(--river-light);
 }
 
-main > section + section {
-    border-top: 1px solid #d4ded8;
-}
-
-/* Footer and social media */
-
-footer {
-    display: flex;
+.history-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 1fr;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 16px 20px;
-    background-color: var(--primary-color);
-    color: white;
+    gap: 1.5rem;
 }
 
-.socialmedia {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.socialmedia a {
+.history-layout img {
     display: block;
-    text-decoration: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* Adventures: Five captioned photos span one row on desktop. */
+
+.adventure-gallery {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.adventure-gallery figure {
+    margin: 0;
+    text-align: center;
+}
+
+.adventure-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.adventure-gallery figcaption {
+    padding-top: 0.5rem;
+    color: var(--river-dark);
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+/* Footer: The copyright is centered and the icons sit on the right. */
+
+.site-footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 1rem 1.5rem;
+    background-color: var(--river-light);
+    border-top: 3px solid var(--river-green);
+    color: var(--river-dark);
+}
+
+.site-footer p {
+    grid-column: 2;
+    margin: 0;
+    text-align: center;
+}
+
+.site-footer .socialmedia {
+    display: flex;
+    justify-self: end;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.socialmedia a,
+.socialmedia img {
+    display: block;
 }
 
 .socialmedia img {
     width: 32px;
     height: 32px;
+    object-fit: contain;
 }
 
 /* Smaller screens */
 
-@media (max-width: 600px) {
-    header {
-        justify-content: center;
+@media (max-width: 760px) {
+    .site-header {
+        grid-template-columns: auto 1fr;
+        gap: 1rem;
+        padding: 1rem;
     }
 
-    header nav ul {
-        justify-content: center;
+    .history-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
     }
 
-    footer {
-        flex-direction: column;
+    .history-layout img {
+        width: min(100%, 360px);
+        justify-self: center;
+    }
+
+    .adventure-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .site-footer {
+        grid-template-columns: 1fr auto;
+    }
+
+    .site-footer p {
+        grid-column: 1;
+        text-align: left;
+    }
+}
+
+@media (max-width: 520px) {
+    .about-page {
+        width: calc(100% - 1rem);
+    }
+
+    .site-header {
+        grid-template-columns: 1fr;
+    }
+
+    .main-nav a {
+        padding: 0.65rem 0.2rem;
+        font-size: 0.9rem;
+    }
+
+    .about-page .hero-intro {
+        padding: 1rem;
+    }
+
+    .about-page .history,
+    .about-page .adventures {
+        padding: 1rem;
+    }
+
+    .adventure-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-footer {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .site-footer p {
         text-align: center;
     }
 }
