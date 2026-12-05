@@ -7,8 +7,12 @@
     --river-white: #fff;
 }
 
+/* Shared page layout */
+
 .about-page,
 .about-page *,
+.contact-page,
+.contact-page *,
 .site-header,
 .site-header *,
 .site-footer,
@@ -16,8 +20,9 @@
     box-sizing: border-box;
 }
 
-.about-page {
-    width: min(100% - 2rem, 1100px);
+.about-page,
+.contact-page {
+    width: min(calc(100% - 2rem), 1100px);
     margin: 0 auto;
     background-color: var(--river-white);
     color: var(--river-text);
@@ -25,31 +30,36 @@
     line-height: 1.6;
 }
 
-.about-page main {
+.about-page main,
+.contact-page main {
     display: grid;
     gap: 1rem;
     margin: 1rem 0;
 }
 
 .about-page h1,
-.about-page h2 {
+.about-page h2,
+.contact-page h1,
+.contact-page h2 {
     margin: 0;
     font-family: Georgia, "Times New Roman", serif;
     line-height: 1.2;
     text-align: center;
 }
 
-.about-page h2 {
+.about-page h2,
+.contact-page h2 {
     margin-bottom: 1.25rem;
     color: var(--river-dark);
     font-size: clamp(1.6rem, 3vw, 2rem);
 }
 
-.about-page p {
+.about-page p,
+.contact-page p {
     margin: 0;
 }
 
-/* Header: Grid places the logo and navigation side by side. */
+/* Header and navigation */
 
 .site-header {
     display: grid;
@@ -71,8 +81,6 @@
     max-width: 100%;
     height: auto;
 }
-
-/* Navigation: Flexbox keeps the four links in one row. */
 
 .main-nav ul {
     display: flex;
@@ -103,12 +111,13 @@
 }
 
 .site-header a:focus-visible,
-.site-footer a:focus-visible {
-    outline: 3px solid #be651d;
+.site-footer a:focus-visible,
+.contact-page main :focus-visible {
+    outline: 3px solid #a64c10;
     outline-offset: 3px;
 }
 
-/* Hero: The photo fills the area behind the heading and article. */
+/* About Us hero */
 
 .about-page .hero {
     position: relative;
@@ -132,7 +141,6 @@
 }
 
 .about-page .hero h1 {
-    position: static;
     width: 100%;
     padding: 0.75rem 1rem;
     background-color: rgb(12 42 48 / 88%);
@@ -141,13 +149,11 @@
 }
 
 .about-page .hero-intro {
-    position: static;
     display: flow-root;
     width: 90%;
     margin: 0 auto;
     padding: 1.25rem;
     background-color: rgb(255 255 255 / 95%);
-    color: var(--river-text);
 }
 
 .about-page .hero-intro img {
@@ -158,15 +164,17 @@
     margin: 0 0 0.5rem 1rem;
 }
 
-/* History: Two paragraphs sit on either side of the photo. */
+/* History and photo galleries */
 
 .about-page .history,
-.about-page .adventures {
+.about-page .adventures,
+.contact-page .team {
     padding: 1.5rem;
     border: 1px solid var(--river-border);
 }
 
-.about-page .history {
+.about-page .history,
+.contact-page .team {
     background-color: var(--river-light);
 }
 
@@ -177,41 +185,182 @@
     gap: 1.5rem;
 }
 
-.history-layout img {
+.history-layout img,
+.adventure-gallery img,
+.team-gallery img {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
 }
 
-/* Adventures: Five captioned photos span one row on desktop. */
-
-.adventure-gallery {
+.adventure-gallery,
+.team-gallery {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1rem;
 }
 
-.adventure-gallery figure {
+.adventure-gallery {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.team-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.adventure-gallery figure,
+.team-gallery figure {
     margin: 0;
     text-align: center;
 }
 
-.adventure-gallery img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-}
-
-.adventure-gallery figcaption {
+.adventure-gallery figcaption,
+.team-gallery figcaption {
     padding-top: 0.5rem;
     color: var(--river-dark);
-    font-weight: bold;
     line-height: 1.4;
 }
 
-/* Footer: The copyright is centered and the icons sit on the right. */
+.adventure-gallery figcaption {
+    font-weight: bold;
+}
+
+.team-gallery strong {
+    display: block;
+}
+
+/* Contact details and map */
+
+.company-info {
+    padding: 1rem;
+    text-align: center;
+}
+
+.company-info h1 {
+    margin-bottom: 0.75rem;
+    color: var(--river-dark);
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+.company-info address {
+    font-style: normal;
+}
+
+.company-info a {
+    color: var(--river-green);
+    overflow-wrap: anywhere;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--river-border);
+}
+
+.contact-location,
+.contact-message {
+    min-width: 0;
+}
+
+.contact-layout h2 {
+    text-align: left;
+}
+
+.location-map {
+    display: block;
+    width: 100%;
+    height: 360px;
+    border: 0;
+}
+
+/* Contact form */
+
+.contact-form,
+.form-field {
+    display: grid;
+}
+
+.contact-form {
+    gap: 1rem;
+}
+
+.form-field {
+    gap: 0.35rem;
+}
+
+.form-field label,
+.contact-form legend {
+    font-weight: bold;
+}
+
+.form-field input,
+.form-field textarea,
+.contact-form button {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.form-field input,
+.form-field textarea {
+    border: 1px solid #657d78;
+    background-color: var(--river-white);
+    color: var(--river-text);
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.contact-form fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.contact-form legend {
+    margin-bottom: 0.35rem;
+    padding: 0;
+}
+
+.form-choice {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.2rem 0;
+    cursor: pointer;
+}
+
+.form-choice input {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--river-green);
+}
+
+.contact-form button {
+    border: 0;
+    background-color: var(--river-green);
+    color: var(--river-white);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contact-form button:hover,
+.contact-form button:focus-visible {
+    background-color: var(--river-dark);
+}
+
+/* Shared footer */
 
 .site-footer {
     display: grid;
@@ -249,7 +398,7 @@
     object-fit: contain;
 }
 
-/* Smaller screens */
+/* Tablet layout */
 
 @media (max-width: 760px) {
     .site-header {
@@ -258,8 +407,12 @@
         padding: 1rem;
     }
 
-    .history-layout {
+    .history-layout,
+    .contact-layout {
         grid-template-columns: 1fr;
+    }
+
+    .history-layout {
         gap: 1rem;
     }
 
@@ -272,6 +425,10 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    .location-map {
+        height: 270px;
+    }
+
     .site-footer {
         grid-template-columns: 1fr auto;
     }
@@ -282,8 +439,12 @@
     }
 }
 
+/* Phone layout */
+
 @media (max-width: 520px) {
-    .about-page {
+
+    .about-page,
+    .contact-page {
         width: calc(100% - 1rem);
     }
 
@@ -296,17 +457,21 @@
         font-size: 0.9rem;
     }
 
-    .about-page .hero-intro {
-        padding: 1rem;
-    }
-
+    .about-page .hero-intro,
     .about-page .history,
-    .about-page .adventures {
+    .about-page .adventures,
+    .contact-layout,
+    .contact-page .team {
         padding: 1rem;
     }
 
     .adventure-gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .team-gallery {
+        grid-template-columns: 1fr;
+        max-width: 320px;
     }
 
     .site-footer {
@@ -316,5 +481,9 @@
 
     .site-footer p {
         text-align: center;
+    }
+
+    .site-footer .socialmedia {
+        justify-self: center;
     }
 }

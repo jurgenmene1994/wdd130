@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Vjosa River Rafting in Përmet, Albania. Find our location, meet our team, and send a question about rafting trips or reservations.">
+    <meta name="author" content="Jurgen Mene">
+    <title>Contact Us | Vjosa River Rafting</title>
+    <link rel="stylesheet" href="styles/rafting.css">
+</head>
+
+<body class="contact-page">
+    <header class="site-header">
+        <a class="site-logo" href="index.html">
+            <img src="images/logo.png" alt="Vjosa River Rafting home" width="90">
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="trips.html">Trips</a></li>
+                <li><a href="contact.html" aria-current="page">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="company-info">
+            <h1>Contact Vjosa River Rafting</h1>
+
+            <address>
+                Sheshi Abdyl Frashëri<br>
+                Përmet, Albania<br>
+                Phone: <a href="tel:+355040000000">+355 04 000 0000</a><br>
+                Email: <a href="mailto:info@vjosarafting.example">info@vjosarafting.example</a>
+            </address>
+        </section>
+
+        <div class="contact-layout">
+            <section class="contact-location">
+                <h2>Find Us in Përmet</h2>
+
+                <iframe class="location-map" title="Google map of central Përmet, Albania" src="https://maps.google.com/maps?q=P%C3%ABrmet%2C%20Albania&amp;z=15&amp;output=embed" width="500" height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+                </iframe>
+            </section>
+
+            <section class="contact-message">
+                <h2>Send Us a Message</h2>
+
+                <form class="contact-form" action="contact.html" method="get">
+                    <div class="form-field">
+                        <label for="fullname">Name</label>
+                        <input type="text" id="fullname" name="fullname" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    </div>
+
+                    <fieldset>
+                        <legend>Message purpose</legend>
+
+                        <label class="form-choice">
+                            <input type="radio" name="purpose" value="general" required>
+                            General Inquiry
+                        </label>
+
+                        <label class="form-choice">
+                            <input type="radio" name="purpose" value="reservation">
+                            Reservation Question
+                        </label>
+
+                        <label class="form-choice">
+                            <input type="radio" name="purpose" value="website">
+                            Website Suggestion
+                        </label>
+                    </fieldset>
+
+                    <div class="form-field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <label class="form-choice">
+                        <input type="checkbox" name="newsletter" value="yes">
+                        Please subscribe me to the monthly newsletter
+                    </label>
+
+                    <button type="submit">Send Message</button>
+                </form>
+            </section>
+        </div>
+
+        <section class="team">
+            <h2>We Are Here to Serve You</h2>
+
+            <div class="team-gallery">
+                <figure>
+                    <img src="images/lead-guide.jpg" alt="Arben Hoxha" width="320" height="240" loading="lazy">
+                    <figcaption>
+                        <strong>Arben Hoxha</strong>
+                        Lead River Guide
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/reservations-coordinator.jpg" alt="Elira Dervishi" width="320" height="240" loading="lazy">
+                    <figcaption>
+                        <strong>Elira Dervishi</strong>
+                        Reservations Coordinator
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/equipment-manager.jpg" alt="Besnik Kola" width="320" height="240" loading="lazy">
+                    <figcaption>
+                        <strong>Besnik Kola</strong>
+                        Equipment Manager
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Vjosa River Rafting | Jurgen Mene</p>
+
+        <nav class="socialmedia" aria-label="Social media">
+            <a href="https://www.facebook.com/">
+                <img src="images/facebook.png" alt="Facebook" width="32" height="32">
+            </a>
+
+            <a href="https://www.instagram.com/">
+                <img src="images/instagram.png" alt="Instagram" width="32" height="32">
+            </a>
+
+            <a href="https://www.youtube.com/">
+                <img src="images/youtube.png" alt="YouTube" width="32" height="32">
+            </a>
+        </nav>
+    </footer>
+</body>
+
+</html>
